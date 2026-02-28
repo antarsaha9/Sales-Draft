@@ -40,6 +40,36 @@ h2 {
   font-weight: normal;
 }
 
+.draft-header {
+  display: flex;
+  align-items: center;
+  margin: 6px 0 10px;
+}
+
+.draft-header .draft-title {
+  margin: 0;
+  flex: 1;
+}
+
+.new-draft-btn {
+  flex-shrink: 0;
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #856404;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+}
+
+.new-draft-btn:hover {
+  background: #ffe69c;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
 .container {
   max-width: 480px;
   margin: auto;

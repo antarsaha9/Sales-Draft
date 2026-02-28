@@ -94,15 +94,28 @@ export default function App() {
     }
   }
 
+  function handleReset() {
+    if (!window.confirm("Start a fresh draft? This will clear everything.")) return;
+    nextId = 1;
+    const fresh = makeItem();
+    setTitle("Sales Draft");
+    setItems([fresh]);
+    setExpandedId(null);
+    history.replaceState(null, "", window.location.pathname);
+  }
+
   return (
     <div className="container">
-      <input
-        className="draft-title"
-        value={title}
-        onChange={e => setTitle(e.target.value)}
-        placeholder="Draft title…"
-        spellCheck={false}
-      />
+      <div className="draft-header">
+        <input
+          className="draft-title"
+          value={title}
+          onChange={e => setTitle(e.target.value)}
+          placeholder="Draft title…"
+          spellCheck={false}
+        />
+        <button className="new-draft-btn" onClick={handleReset} title="Start a fresh draft">+ New</button>
+      </div>
 
       <ItemList
         items={items}

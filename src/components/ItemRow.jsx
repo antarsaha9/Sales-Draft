@@ -1,7 +1,7 @@
-import { useRef } from "react";
+import { forwardRef, useRef } from "react";
 import { itemCatalog, computeRowTotal } from "../catalog";
 
-export default function ItemRow({ item, expanded, onToggle, onUpdate, onRemove }) {
+const ItemRow = forwardRef(function ItemRow({ item, expanded, onToggle, onUpdate, onRemove }, ref) {
     const touchStartX = useRef(0);
 
     const { id, name, qty, rate, qtyUnit, rateUnit } = item;
@@ -30,13 +30,14 @@ export default function ItemRow({ item, expanded, onToggle, onUpdate, onRemove }
 
     return (
         <div
+            ref={ref}
             className="row"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
         >
             {expanded ? (
-                /* EDIT MODE */
-                <div className="edit">
+                /* EDIT MODE – key forces remount so CSS animation retriggers */
+                <div key="edit" className="edit panel-in">
                     <div className="top">
                         <input
                             list="itemList"
@@ -84,7 +85,7 @@ export default function ItemRow({ item, expanded, onToggle, onUpdate, onRemove }
                 </div>
             ) : (
                 /* VIEW MODE */
-                <div className="view" onClick={() => onToggle(id)}>
+                <div key="view" className="view panel-in" onClick={() => onToggle(id)}>
                     <span
                         className="summary"
                         dangerouslySetInnerHTML={{
@@ -98,4 +99,6 @@ export default function ItemRow({ item, expanded, onToggle, onUpdate, onRemove }
             )}
         </div>
     );
-}
+});
+
+export default ItemRow;

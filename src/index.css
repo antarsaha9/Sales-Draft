@@ -219,3 +219,49 @@ button {
     transform: translateX(-50%) translateY(0);
   }
 }
+
+/* ── Item row: enter (add) / exit (remove) ───────── */
+.item-enter {
+  opacity: 0;
+  transform: translateY(-10px);
+  max-height: 0;
+  overflow: hidden;
+}
+
+.item-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 300px;
+  transition: opacity 250ms ease, transform 250ms ease, max-height 250ms ease;
+}
+
+.item-exit {
+  opacity: 1;
+  transform: translateX(0);
+  max-height: 300px;
+  overflow: hidden;
+}
+
+.item-exit-active {
+  opacity: 0;
+  transform: translateX(48px);
+  max-height: 0;
+  transition: opacity 200ms ease, transform 200ms ease, max-height 200ms ease;
+}
+
+/* ── Edit / view panel switch ────────────────────── */
+.panel-in {
+  animation: panelIn 180ms ease;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

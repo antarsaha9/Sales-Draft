@@ -1,4 +1,4 @@
-export default function ActionBar({ onAddRow, onAddSet }) {
+export default function ActionBar({ onAddRow, onAddSet, onShare }) {
     return (
         <div className="actions">
             <button onClick={onAddRow}>+ Item</button>
@@ -14,6 +14,7 @@ export default function ActionBar({ onAddRow, onAddSet }) {
                 <option value="shirt">Shirt Sizes</option>
                 <option value="shoe">Shoe Sizes</option>
             </select>
+            <button className="share-btn" onClick={onShare}>Share 🔗</button>
         </div>
     );
 }

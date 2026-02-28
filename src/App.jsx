@@ -1,8 +1,9 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import ItemList from "./components/ItemList";
 import ActionBar from "./components/ActionBar";
 import GrandTotal from "./components/GrandTotal";
 import { itemCatalog, sets, computeRowTotal } from "./catalog";
+import { encodeState, decodeState } from "./shareUrl";
 import "./index.css";
 
 let nextId = 1;
@@ -19,9 +20,30 @@ function makeItem(overrides = {}) {
   };
 }
 
+/** Restore state from URL hash on first mount, assigning fresh ids. */
+function getInitialState() {
+  const decoded = decodeState();
+  if (decoded) {
+    return {
+      title: decoded.title,
+      items: decoded.items.map(data => makeItem(data)),
+    };
+  }
+  return { title: "Sales Draft", items: [makeItem()] };
+}
+
 export default function App() {
-  const [items, setItems] = useState([makeItem()]);
-  const [expandedId, setExpandedId] = useState(1); // first item opens in edit mode
+  const initial = getInitialState();
+  const [title, setTitle] = useState(initial.title);
+  const [items, setItems] = useState(initial.items);
+  const [expandedId, setExpandedId] = useState(null);
+  const [toast, setToast] = useState(false);
+  const toastTimer = useRef(null);
+
+  // Keep URL hash in sync whenever title or items change
+  useEffect(() => {
+    encodeState(title, items);
+  }, [title, items]);
 
   const grandTotal = useMemo(() => {
     return items.reduce((sum, item) => {
@@ -59,9 +81,28 @@ export default function App() {
     setItems(prev => [...prev, ...newItems]);
   }
 
+  function handleShare() {
+    const url = window.location.href;
+    if (navigator.share) {
+      navigator.share({ title, url });
+    } else {
+      navigator.clipboard.writeText(url).then(() => {
+        clearTimeout(toastTimer.current);
+        setToast(true);
+        toastTimer.current = setTimeout(() => setToast(false), 2000);
+      });
+    }
+  }
+
   return (
     <div className="container">
-      <h2>Sales Draft</h2>
+      <input
+        className="draft-title"
+        value={title}
+        onChange={e => setTitle(e.target.value)}
+        placeholder="Draft title…"
+        spellCheck={false}
+      />
 
       <ItemList
         items={items}
@@ -71,9 +112,11 @@ export default function App() {
         onRemove={handleRemove}
       />
 
-      <ActionBar onAddRow={handleAddRow} onAddSet={handleAddSet} />
+      <ActionBar onAddRow={handleAddRow} onAddSet={handleAddSet} onShare={handleShare} />
 
       <GrandTotal total={grandTotal} />
+
+      {toast && <div className="toast">🔗 Link copied!</div>}
 
       <datalist id="itemList">
         {Object.keys(itemCatalog).map(name => (
@@ -83,3 +126,4 @@ export default function App() {
     </div>
   );
 }
+

@@ -1,7 +1,8 @@
-export default function ActionBar({ onAddRow, onAddSet, onShare }) {
+export default function ActionBar({ onAddRow, onAddCharge, onAddSet, onShare, onShareImage }) {
     return (
-        <div className="actions">
+        <div className="actions no-capture">
             <button onClick={onAddRow}>+ Item</button>
+            <button className="charge-btn" onClick={onAddCharge}>+ Charge</button>
             <select
                 onChange={e => {
                     onAddSet(e.target.value);
@@ -15,6 +16,7 @@ export default function ActionBar({ onAddRow, onAddSet, onShare }) {
                 <option value="shoe">Shoe Sizes</option>
             </select>
             <button className="share-btn" onClick={onShare}>Share 🔗</button>
+            <button className="share-img-btn" onClick={onShareImage}>Share Image 🖼️</button>
         </div>
     );
 }
